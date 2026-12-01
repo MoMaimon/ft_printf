@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_printf_bonus.h                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/29 20:25:00 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/01 15:21:29 by mabd-elh        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_bonus.h                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/29 20:25:00 by mabd-elh          #+#    #+#             */
+/*   Updated: 2026/12/01 17:24:28 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ char	*print_hex(char *str, t_fmt *f, unsigned int arg, char x);
 char	*print_mod(char *str);
 char	*ft_dtox(unsigned long dec, char *digits);
 int		max(int num1, int num2);
+int		min(int num1, int num2);
 t_fmt	*init_fmt(char *flg);
 void	left_pad(char *str, char *arg);
 

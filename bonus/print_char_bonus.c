@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 23:33:36 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/01 17:11:14 by mabd-elh         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:11:47 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,11 @@ char	*print_char(char *str, t_fmt *fmt, int arg, int *ischar)
 
 	if (ft_strlen(str) < 2)
 		return (NULL);
-	if (!arg)
-		*ischar = 1;
 	free(str);
 	if (fmt)
 	{
-		*ischar = max(fmt->width, 1);
+		if (!arg)
+			*ischar = max(fmt->width, 1);
 		return (handle_flags(fmt, arg));
 	}
 	str2 = ft_calloc(2, sizeof(char));
