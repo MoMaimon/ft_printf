@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_un_bonus.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/11 13:34:00 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/12 15:29:59 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_un_bonus.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/11 13:34:00 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 15:32:03 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ char	*ft_uitoa(unsigned int n)
 	return (str);
 }
 
-char	*print_un(char *str, unsigned int arg)
+char	*print_un(char *str, t_fmt *fmt, unsigned int arg)
 {
 	char	*str2;
 

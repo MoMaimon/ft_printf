@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_int_bonus.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/11 13:22:29 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/12 15:29:50 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_int_bonus.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/11 13:22:29 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 15:31:47 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-char	*print_int(char *str, int arg)
+char	*print_int(char *str, t_fmt *fmt, int arg)
 {
 	char	*str2;
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   selector_bonus.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/07 22:15:36 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/12 15:30:04 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   selector_bonus.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/07 22:15:36 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 16:00:59 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int	selector(void **content, va_list args, int *ischar)
 {
 	size_t	len;
 	char	*str;
+	t_fmt	*fmt;
 
 	str = *content;
 	if (!str)
@@ -23,16 +24,19 @@ int	selector(void **content, va_list args, int *ischar)
 	len = ft_strlen(str) - 1;
 	if (str[0] != '%')
 		return (1);
+	fmt = NULL;
+	if (len + 1 > 2)
+		fmt = init_fmt(ft_substr(str, 1, len - 1));
 	if (str[len] == 'c' || str[len] == 'i' || str[len] == 'd')
-		*content = print_char(str, va_arg(args, int), ischar);
+		*content = print_char(str, fmt, va_arg(args, int), ischar);
 	else if (str[len] == 's')
-		*content = print_str(str, va_arg(args, char *));
+		*content = print_str(str, fmt, va_arg(args, char *));
 	else if (str[len] == 'p')
-		*content = print_ptr(str, va_arg(args, void *));
+		*content = print_ptr(str, fmt, va_arg(args, void *));
 	else if (str[len] == 'u')
-		*content = print_un(str, va_arg(args, unsigned int));
+		*content = print_un(str, fmt, va_arg(args, unsigned int));
 	else if (str[len] == 'x' || str[len] == 'X')
-		*content = print_hex(str, va_arg(args, unsigned int), str[len]);
+		*content = print_hex(str, fmt, va_arg(args, unsigned int), str[len]);
 	else if (str[len] == '%')
 		*content = print_mod(str);
 	if (!*content)
@@ -62,7 +66,7 @@ void	*clr_null(t_list **lst)
 	return (NULL);
 }
 
-int	va_lstiter(t_list *lst, int (*f)(void **, va_list, int *), va_list args)
+int	va_lstiter(t_list *lst, int (*f)(void * *, va_list, int *), va_list args)
 {
 	if (!f)
 		return (0);

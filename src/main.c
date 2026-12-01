@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/29 21:04:48 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/18 19:22:02 by mabd-elh         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:26:01 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 
 int	main(void)
 {
-	char	*str = "%///// %";
-	int		ret1, ret2;
+	char	*str = "%03c";
+	int		ret1;
 
-	ret1 = printf(str, 123);
+	ret1 = printf(str, 'h');
 	// ret2 = ft_printf("%j", "hi");
 	printf("\nret1: %i", ret1);
 }
@@ -76,5 +76,7 @@ int	main(void)
 // 	ret2 = printf("og:START-%c-%s-%p-%d-%u-%x-%X-%%-END\n",
 // 	'B', "NoNewline", (void*)0x42, -2025, 2025, 0xBEEF, 0xBEEF);
 // 	printf("ret(ft) = %d | ret(og) = %d\n\n", ret1, ret2);
+// ret1 = ft_printf("%c", 0);
+// ret1 = printf("%c", 0);
 // 	return 0;
 // }

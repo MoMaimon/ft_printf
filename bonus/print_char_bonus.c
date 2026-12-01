@@ -1,60 +1,47 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_char_bonus.c                                 :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/07 23:33:36 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/13 20:39:17 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_char_bonus.c                                :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/07 23:33:36 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 15:31:09 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-static char	*handle_flag(char *flags, int arg, char *set)
+static char	*handle_flags(t_fmt *fmt, int arg)
 {
-	int	width;
-	int	option;
+	int		width;
+	char	*str;
 
-	option = 1;
-	if (!set)
+	width = max(fmt->width, 1);
+	str = ft_calloc(width + 1, sizeof(char));
+	if (!str)
 		return (NULL);
-	while ()
-	}
-
-char	*make_set(char *alwd_flgs)
-{
-	int		i;
-	char	*set;
-
-	i = 0;
-	set = ft_calloc(255, sizeof(char));
-	if (!set)
-		return (NULL);
-	while (alwd_flgs[i])
-		set[(unsigned char) alwd_flgs[i++]] = 1;
-	i = 0;
-	while (i < 10)
-		set[i] = 2;
-	return (set);
+	ft_memset(str, ' ', width);
+	if (fmt->flags & FLAG_DASH)
+		str[0] = (char) arg;
+	else
+		str[width - 1] = (char) arg;
+	return (str);
 }
 
-char	*print_char(char *str, int arg, int *ischar)
+char	*print_char(char *str, t_fmt *fmt, int arg, int *ischar)
 {
 	char	*str2;
-	char	*flags;
 
-	if (ft_strlen(str) != 2)
+	if (ft_strlen(str) <= 2)
 		return (NULL);
 	if (str[ft_strlen(str) - 1] != 'c')
-		return (print_int(str, arg));
+		return (print_int(str, fmt, arg));
 	if (!arg)
 		*ischar = 1;
-	flags = get_flags(str);
 	free(str);
-	if (flags)
-		return (handle_flag(flags, arg, make_set("-")));
+	if (fmt)
+		return (handle_flags(fmt, arg));
 	str2 = ft_calloc(2, sizeof(char));
 	if (!str2)
 		return (NULL);

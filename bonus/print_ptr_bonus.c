@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_ptr_bonus.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/10 17:03:15 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/12 15:29:54 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_ptr_bonus.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/10 17:03:15 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 15:31:52 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-char	*print_ptr(char *str, void *arg)
+char	*print_ptr(char *str, t_fmt *fmt, void *arg)
 {
 	unsigned long	dec;
 	char			*hex;

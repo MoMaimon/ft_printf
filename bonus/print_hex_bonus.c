@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_hex_bonus.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/11 13:40:58 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/10/12 15:29:48 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_hex_bonus.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/11 13:40:58 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/01 15:31:43 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-char	*print_hex(char *str, unsigned int arg, char x)
+char	*print_hex(char *str, t_fmt *fmt, unsigned int arg, char x)
 {
 	char	*digits;
 	char	*str2;
