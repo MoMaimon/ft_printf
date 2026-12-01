@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   print_char_bonus.c                                :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/07 23:33:36 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/01 15:31:09 by mabd-elh        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   print_char_bonus.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/07 23:33:36 by mabd-elh          #+#    #+#             */
+/*   Updated: 2026/12/01 17:11:14 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,15 +33,16 @@ char	*print_char(char *str, t_fmt *fmt, int arg, int *ischar)
 {
 	char	*str2;
 
-	if (ft_strlen(str) <= 2)
+	if (ft_strlen(str) < 2)
 		return (NULL);
-	if (str[ft_strlen(str) - 1] != 'c')
-		return (print_int(str, fmt, arg));
 	if (!arg)
 		*ischar = 1;
 	free(str);
 	if (fmt)
+	{
+		*ischar = max(fmt->width, 1);
 		return (handle_flags(fmt, arg));
+	}
 	str2 = ft_calloc(2, sizeof(char));
 	if (!str2)
 		return (NULL);

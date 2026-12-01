@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_printf_bonus.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/29 20:24:38 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/10/13 16:36:22 by mabd-elh        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_printf_bonus.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/29 20:24:38 by mabd-elh          #+#    #+#             */
+/*   Updated: 2026/12/01 17:09:19 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,17 @@ static int	print_all(void *content, int ischar)
 	len = ft_strlen((char *) content);
 	if (ischar)
 	{
-		len += 1;
-		ft_putchar_fd(0, 1);
+		if (ischar - 1 == len)
+		{
+			ft_putstr_fd((char *) content, 1);
+			ft_putchar_fd(0, 1);
+		}
+		else
+		{
+			ft_putchar_fd(0, 1);
+			ft_putstr_fd(((char *) content) + 1, 1);
+		}
+		len = ischar;
 	}
 	else
 		ft_putstr_fd((char *) content, 1);

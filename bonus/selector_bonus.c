@@ -1,16 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   selector_bonus.c                                  :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/07 22:15:36 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/01 16:00:59 by mabd-elh        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   selector_bonus.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/07 22:15:36 by mabd-elh          #+#    #+#             */
+/*   Updated: 2026/12/01 16:22:41 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
+
+static char	*selectf(t_fmt *fmt, va_list args, char *str, int *ischar)
+{
+	size_t	len;
+
+	len = ft_strlen(str) - 1;
+	if (str[len] == 's')
+		return (print_str(str, fmt, va_arg(args, char *)));
+	else if (str[len] == 'p')
+		return (print_ptr(str, fmt, va_arg(args, void *)));
+	else if (str[len] == 'u')
+		return (print_un(str, fmt, va_arg(args, unsigned int)));
+	else if (str[len] == 'x' || str[len] == 'X')
+		return (print_hex(str, fmt, va_arg(args, unsigned int), str[len]));
+	else if (str[len] == '%')
+		return (print_mod(str));
+	else if (str[len] == 'c')
+		return (print_char(str, fmt, va_arg(args, int), ischar));
+	else if (str[len] == 'i' || str[len] == 'd')
+		return (print_int(str, fmt, va_arg(args, int)));
+}
 
 int	selector(void **content, va_list args, int *ischar)
 {
@@ -27,18 +48,7 @@ int	selector(void **content, va_list args, int *ischar)
 	fmt = NULL;
 	if (len + 1 > 2)
 		fmt = init_fmt(ft_substr(str, 1, len - 1));
-	if (str[len] == 'c' || str[len] == 'i' || str[len] == 'd')
-		*content = print_char(str, fmt, va_arg(args, int), ischar);
-	else if (str[len] == 's')
-		*content = print_str(str, fmt, va_arg(args, char *));
-	else if (str[len] == 'p')
-		*content = print_ptr(str, fmt, va_arg(args, void *));
-	else if (str[len] == 'u')
-		*content = print_un(str, fmt, va_arg(args, unsigned int));
-	else if (str[len] == 'x' || str[len] == 'X')
-		*content = print_hex(str, fmt, va_arg(args, unsigned int), str[len]);
-	else if (str[len] == '%')
-		*content = print_mod(str);
+	*content = selectf(fmt, args, str, ischar);
 	if (!*content)
 		return (0);
 	return (1);
