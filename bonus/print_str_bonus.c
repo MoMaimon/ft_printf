@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 23:34:39 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/01 17:57:02 by mabd-elh         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:55:32 by mabd-elh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static char	*handle_flags(t_fmt *fmt, char *arg, int is_null)
 {
 	int		width;
-	int		len;
+	size_t	len;
 	char	*str;
 
 	len = ft_strlen(arg);
