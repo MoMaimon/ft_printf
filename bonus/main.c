@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/09/29 21:04:48 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/12 20:25:55 by mabd-elh        ###   ########.fr        */
+/*   Updated: 2026/12/12 21:57:34 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 
 int	main(void)
 {
-	char	*str = "%020p\n";
+	char	*str = "%0.d\n";
 	int		ret1;
 	int		ret2;
 
-	ret1 = printf(str, str);
-	ret2 = ft_printf(str, str);
-	printf("ret1: %i ", ret1);
-	printf("| ret2: %i", ret2);
+	ret1 = printf(str, 0);
+	ret2 = ft_printf(str, 0);
+	printf("ret1: %i ", ret1 - 1);
+	printf("| ret2: %i\n", ret2 - 1);
 }
 
 // #include <stdio.h>
