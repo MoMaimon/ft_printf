@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_printf_bonus.h                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/29 20:25:00 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/01 17:24:28 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_printf_bonus.h                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/09/29 20:25:00 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/12 20:43:57 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,9 @@
 # define FLAG_ZERO 1
 # define FLAG_DASH 2
 # define FLAG_DOT 4
+# define FLAG_PLUS 8
+# define FLAG_SPACE 16
+# define FLAG_HASH 32
 
 typedef struct s_fmt
 {

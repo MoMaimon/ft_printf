@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   fmt_bonus.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:47:38 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/09 19:42:03 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   fmt_bonus.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/01 14:47:38 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/12 20:50:15 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ static void	normlize_fmt(t_fmt *fmt)
 		fmt->flags &= ~FLAG_ZERO;
 	if ((fmt->flags & (FLAG_ZERO | FLAG_DASH)) == (FLAG_ZERO | FLAG_DASH))
 		fmt->flags &= ~FLAG_ZERO;
+	if ((fmt->flags & (FLAG_PLUS | FLAG_SPACE)) == (FLAG_PLUS | FLAG_SPACE))
+		fmt->flags &= ~FLAG_SPACE;
 }
 
 t_fmt	*init_fmt(char *flg)
@@ -38,6 +40,12 @@ t_fmt	*init_fmt(char *flg)
 			fmt->flags |= FLAG_ZERO;
 		else if (*flg == '-')
 			fmt->flags |= FLAG_DASH;
+		else if (*flg == '+')
+			fmt->flags |= FLAG_PLUS;
+		else if (*flg == ' ')
+			fmt->flags |= FLAG_SPACE;
+		else if (*flg == '#')
+			fmt->flags |= FLAG_HASH;
 		flg++;
 	}
 	if (*flg && ft_isdigit((int)*flg))
