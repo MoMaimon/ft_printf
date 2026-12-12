@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   print_ptr_bonus.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/10 17:03:15 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/09 19:52:35 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   print_ptr_bonus.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/10/10 17:03:15 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/12 20:25:38 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static char	*handle_flags(t_fmt *fmt, char *arg)
 	ft_memset(str, ' ', width);
 	if (fmt->flags & FLAG_DASH)
 		ft_memcpy(str, arg, len);
-	else if (fmt->flags & FLAG_ZERO)
+	else if (fmt->flags & FLAG_ZERO && ft_strncmp(arg, "(nil)", len) != 0)
 	{
 		ft_memcpy(str + (width - len), arg, len);
 		ft_memset(str, '0', width - len + 2);
@@ -46,12 +46,15 @@ char	*print_ptr(char *str, t_fmt *fmt, void *arg)
 	free(str);
 	if (!arg)
 		ptr = ft_strdup("(nil)");
-	dec = (unsigned long) arg;
-	hex = ft_dtox(dec, "0123456789abcdef");
-	if (!hex)
-		return (NULL);
-	ptr = ft_strjoin("0x", hex);
-	free(hex);
+	else
+	{
+		dec = (unsigned long) arg;
+		hex = ft_dtox(dec, "0123456789abcdef");
+		if (!hex)
+			return (NULL);
+		ptr = ft_strjoin("0x", hex);
+		free(hex);
+	}
 	if (!ptr)
 		return (NULL);
 	if (fmt)

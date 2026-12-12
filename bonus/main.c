@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mabd-elh <mabd-elh@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/29 21:04:48 by mabd-elh          #+#    #+#             */
-/*   Updated: 2026/12/09 19:46:11 by mabd-elh         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/09/29 21:04:48 by mabd-elh         #+#    #+#              */
+/*   Updated: 2026/12/12 20:25:55 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 
 int	main(void)
 {
-	char	*str = "%11p\n";
+	char	*str = "%020p\n";
 	int		ret1;
 	int		ret2;
 
-	ret1 = printf(str, NULL);
-	ret2 = ft_printf(str, NULL);
+	ret1 = printf(str, str);
+	ret2 = ft_printf(str, str);
 	printf("ret1: %i ", ret1);
 	printf("| ret2: %i", ret2);
 }
