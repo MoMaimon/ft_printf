@@ -34,7 +34,8 @@ BONUS_SRCS      = $(BONUS_DIR)/ft_printf_bonus.c \
                   $(BONUS_DIR)/print_int_bonus.c \
                   $(BONUS_DIR)/ft_dtox_bonus.c \
                   $(BONUS_DIR)/flags_utils_bonus.c \
-                  $(BONUS_DIR)/fmt_bonus.c
+                  $(BONUS_DIR)/fmt_bonus.c \
+				  $(BONUS_DIR)/un_utils_bonus.c
 
 MAIN            = $(SRC_DIR)/main.c
 BONUS_MAIN      = $(BONUS_DIR)/main.c

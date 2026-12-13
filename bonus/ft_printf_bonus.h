@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/09/29 20:25:00 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/12 20:43:57 by mabd-elh        ###   ########.fr        */
+/*   Updated: 2026/12/13 20:49:57 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,5 @@ int		max(int num1, int num2);
 int		min(int num1, int num2);
 t_fmt	*init_fmt(char *flg);
 void	left_pad(char *str, char *arg);
-
+char	*ft_uitoa(unsigned int n);
 #endif

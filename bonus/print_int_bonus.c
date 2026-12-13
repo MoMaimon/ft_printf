@@ -6,51 +6,11 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/11 13:22:29 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/12 21:59:50 by mabd-elh        ###   ########.fr        */
+/*   Updated: 2026/12/12 22:10:28 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
-
-// static void	handle_lzeros(t_fmt *fmt, char *arg, int is_neg)
-// {
-// 	int	len;
-
-// 	if (fmt->flags & FLAG_ZERO)
-// 		len = fmt->width;
-// 	else
-// 		len = fmt->prec;
-// }
-
-// static char	*handle_flags(t_fmt *fmt, char *arg, int is_neg)
-// {
-// 	int		width;
-// 	size_t	len;
-// 	char	*str;
-
-// 	len = max(fmt->prec, ft_strlen(arg) - is_neg);
-// 	width = max(fmt->width, len);
-// 	str = ft_calloc(width + 1, sizeof(char));
-// 	if (!str)
-// 		return (NULL);
-// 	ft_memset(str, ' ', width);
-// 	if (fmt->flags & FLAG_DASH)
-// 		ft_memcpy(str, arg, len);
-// 	else
-// 		ft_memcpy(str + (width - len), arg, len);
-// 	return (str);
-// }
-
-// char	*print_int(char *str, t_fmt *fmt, int arg)
-// {
-// 	char	*str2;
-
-// 	free(str);
-// 	str2 = ft_itoa(arg);
-// 	if (fmt)
-// 		return (handle_flags(fmt, str2, str2[0] == '-'));
-// 	return (str2);
-// }
 
 static char	get_sign(t_fmt *fmt, int is_neg)
 {
