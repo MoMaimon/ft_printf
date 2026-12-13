@@ -6,7 +6,7 @@
 /*   By: mabd-elh <mabd-elh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 14:47:38 by mabd-elh         #+#    #+#              */
-/*   Updated: 2026/12/12 20:50:15 by mabd-elh        ###   ########.fr        */
+/*   Updated: 2026/12/13 21:43:26 by mabd-elh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,25 @@ static void	normlize_fmt(t_fmt *fmt)
 		fmt->flags &= ~FLAG_ZERO;
 	if ((fmt->flags & (FLAG_PLUS | FLAG_SPACE)) == (FLAG_PLUS | FLAG_SPACE))
 		fmt->flags &= ~FLAG_SPACE;
+}
+
+static t_fmt	*get_numbers(t_fmt *fmt, char *flg)
+{
+	if (*flg && ft_isdigit((int)*flg))
+		fmt->width = ft_atoi(flg);
+	while (*flg && ft_isdigit((int)*flg))
+		flg++;
+	if (*flg && *flg == '.')
+	{
+		fmt->flags |= FLAG_DOT;
+		flg++;
+		if (flg)
+			fmt->prec = ft_atoi(flg);
+		else
+			fmt->prec = 0;
+	}
+	normlize_fmt(fmt);
+	return (fmt);
 }
 
 t_fmt	*init_fmt(char *flg)
@@ -48,19 +67,5 @@ t_fmt	*init_fmt(char *flg)
 			fmt->flags |= FLAG_HASH;
 		flg++;
 	}
-	if (*flg && ft_isdigit((int)*flg))
-		fmt->width = ft_atoi(flg);
-	while (*flg && ft_isdigit((int)*flg))
-		flg++;
-	if (*flg && *flg == '.')
-	{
-		fmt->flags |= FLAG_DOT;
-		flg++;
-		if (flg)
-			fmt->prec = ft_atoi(flg);
-		else
-			fmt->prec = 0;
-	}
-	normlize_fmt(fmt);
-	return (fmt);
+	return (get_numbers(fmt, flg));
 }

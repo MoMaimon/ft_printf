@@ -32,7 +32,7 @@ typedef struct s_fmt
 int		ft_printf(const char *format, ...);
 void	ft_putadd(void *ptr);
 int		selector(void **content, va_list args, int *ischar);
-int		va_lstiter(t_list *lst, int (*f)(void * *, va_list, int *), va_list args);
+int		va_lstiter(t_list *lst, int (*f)(void **, va_list, int *), va_list ar);
 int		print_iter(t_list *lst, int (*f)(void *, int));
 void	*clr_null(t_list **lst);
 char	*print_char(char *str, t_fmt *f, int arg, int *ischar);

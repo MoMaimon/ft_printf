@@ -76,7 +76,7 @@ void	*clr_null(t_list **lst)
 	return (NULL);
 }
 
-int	va_lstiter(t_list *lst, int (*f)(void * *, va_list, int *), va_list args)
+int	va_lstiter(t_list *lst, int (*f)(void **, va_list, int *), va_list args)
 {
 	if (!f)
 		return (0);

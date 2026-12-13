@@ -1,5 +1,4 @@
 NAME            = libftprintf.a
-TEST_EXEC       = test_printf
 
 CC              = cc
 CFLAGS          = -Wall -Wextra -Werror -g
@@ -37,9 +36,6 @@ BONUS_SRCS      = $(BONUS_DIR)/ft_printf_bonus.c \
                   $(BONUS_DIR)/fmt_bonus.c \
 				  $(BONUS_DIR)/un_utils_bonus.c
 
-MAIN            = $(SRC_DIR)/main.c
-BONUS_MAIN      = $(BONUS_DIR)/main.c
-
 OBJS            = $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 OBJS_BONUS      = $(BONUS_SRCS:$(BONUS_DIR)/%.c=$(BUILD_DIR)/%.o)
 
@@ -75,22 +71,14 @@ $(BUILD_DIR)/%.o: $(BONUS_DIR)/%.c
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-test: all
-	$(CC) $(CFLAGS) $(MAIN) $(NAME) -o $(TEST_EXEC)
-	./$(TEST_EXEC) | cat -e
-
-btest: bonus
-	$(CC) $(CFLAGS) $(BONUS_MAIN) $(NAME) -o $(TEST_EXEC)
-	./$(TEST_EXEC) | cat -e
-
 clean:
 	rm -rf $(BUILD_DIR)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(NAME) $(TEST_EXEC)
+	rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re bonus test btest
+.PHONY: all clean fclean re bonus
