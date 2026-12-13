@@ -47,8 +47,13 @@ int	selector(void **content, va_list args, int *ischar)
 		return (1);
 	fmt = NULL;
 	if (len + 1 > 2)
+	{
 		fmt = init_fmt(ft_substr(str, 1, len - 1));
+		if (!fmt)
+			return (0);
+	}
 	*content = selectf(fmt, args, str, ischar);
+	free(fmt);
 	if (!*content)
 		return (0);
 	return (1);
